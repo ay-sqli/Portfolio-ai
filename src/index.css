@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0F1115;
+  /* Fallback for legacy tailwind tools */
+  --color-onyx: #0F1115;
+  --color-charcoal: #1A1C23;
+  --color-icyWhite: #F8F9FA;
+  --color-slateGray: #8B949E;
+  --color-cyberCyan: #00F0FF;
+  --color-deepViolet: #7000FF;
+
+  /* shadcn/ui mappings */
+  --color-background: var(--color-onyx);
+  --color-foreground: var(--color-icyWhite);
+  --color-border: rgba(255, 255, 255, 0.05);
+  --color-muted: rgba(255, 255, 255, 0.05);
+  --color-muted-foreground: var(--color-slateGray);
+  --color-primary: var(--color-cyberCyan);
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: var(--color-charcoal);
+  --color-secondary-foreground: var(--color-icyWhite);
+  --color-accent: var(--color-charcoal);
+  --color-accent-foreground: var(--color-icyWhite);
+  --color-destructive: #7000FF;
+  --color-destructive-foreground: #FFFFFF;
+  --color-card: var(--color-charcoal);
+  --color-card-foreground: var(--color-icyWhite);
+  --color-popover: var(--color-charcoal);
+  --color-popover-foreground: var(--color-icyWhite);
+  --color-input: rgba(255, 255, 255, 0.1);
+  --color-ring: var(--color-cyberCyan);
+
+  /* Radius mapping for shadcn components */
+  --radius: 0.5rem;
+
+  --font-spaceGrotesk: "Space Grotesk", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-onyx);
+    color: var(--color-icyWhite);
+    font-family: var(--font-inter);
+    line-height: 1.6;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-spaceGrotesk);
+  }
+
+  .architectural-grid {
+    background-size: 60px 60px;
+    background-image:
+      linear-gradient(to right, rgba(139, 148, 158, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 148, 158, 0.1) 1px, transparent 1px);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+
+  .ae-gradient {
+    background: linear-gradient(135deg, var(--color-cyberCyan) 0%, var(--color-deepViolet) 100%);
+  }
+
+  .ae-gradient-text {
+    background: linear-gradient(135deg, var(--color-cyberCyan) 0%, var(--color-deepViolet) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-panel {
+    background: rgba(26, 28, 35, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.magnetic-btn:hover {
+  transform: scale(1.03);
+}
+
+/* Base headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-spaceGrotesk);
+}
